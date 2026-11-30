@@ -99,5 +99,8 @@ class XMLAnimationsImage extends XMLNode
 
   get transparency() { return this.getValue("transparency"); }
   set transparency(value) { this.setValue("transparency", value); }
+
+  get skins() { return this.getValue("skins"); }
+  set skins(value) { this.setValue("skins", value); }
   
 };

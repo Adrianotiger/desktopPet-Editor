@@ -58,6 +58,15 @@ class AnimationTabClass extends TabClass
       }
     });
 
+    TabMenu.addIcon("editclone", "Clone", ()=>{
+      const newid = XML.cloneAnimation(this.#currentAni.id);
+      console.log("Animation cloned with ID " + newid);
+      XML.getAnimation(newid).name = this.#currentAni.name + "_cloned";
+      
+      AnimationsTab.reload();
+      Menu.execute("animations");
+    });
+
     TabMenu.addIcon("filesave", "Save&Close", ()=>{
       this.saveAndClose();
     });

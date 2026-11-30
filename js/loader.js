@@ -17,7 +17,7 @@ window.addEventListener("load", ()=>{
 
 async function loaderScripts(div, tabDiv, divMain)
 {
-  const scripts = ["extra.message", "menu", "tab", "extra.console", "xml"];
+  const scripts = ["extra.message", "menu", "tab", "extra.console", "xml", "extra.contextmenu"];
   let loadedScripts = 0;
   div.textContent = `Loading scripts (0/${scripts.length})...`;
   scripts.forEach((s)=>{
@@ -46,6 +46,11 @@ function loaderFinished(divMain, tabDiv, textDiv)
     }
     else
     {
+      const cm = new ContextMenu(document.body);
+      cm.addMenu("help", "Help", ()=>{
+        Menu.execute("app");
+      });
+
       clearInterval(loadInterval);
       textDiv.textContent = "Loaded 100%";
       setTimeout(()=>{

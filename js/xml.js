@@ -166,12 +166,45 @@ const XML = new class
   }
   insertAnimation(id)
   {
+    let validId = true;
+    let lastId = 1;
+    this.animations.forEach(c=>{
+      if(c.id > lastId + 1 && id < 0) id = lastId + 1;
+      if(c.id == id) validId = false;
+      lastId = c.id;
+    });
+    if(id < 0) id = lastId + 1;
+    if(!validId) return -1;
+
     const newNode = new DOMParser().parseFromString(
-      `<animation id="${id}"><name>newani_${id}</name><start><x>0</x><y>0</y><interval>200</interval><offsety>0</offsety><opacity>1</opacity></start><end><x>0</x><y>0</y><interval>200</interval><offsety>0</offsety><opacity>1</opacity></end><sequence repeatfrom="0" repeat="0" action="none"><frame>1</frame></sequence></animation>`, 
+      `<animation id="${id}"><name>newani_${id}</name><start><x>0</x><y>0</y><interval>200</interval><offsety>0</offsety><opacity>1</opacity></start><end><x>0</x><y>0</y><interval>200</interval><offsety>0</offsety><opacity>1</opacity></end><sequence repeatfrom="0" repeat="0" action="none"><frame>1</frame></sequence><border></border><gravity></gravity><interact></interact></animation>`, 
       "text/xml"
     ).documentElement;
     const importedNode = this.#xmlDoc.importNode(newNode, true);
     XML.animations.push(new XMLAnimationsAnimation(importedNode));
+    return id;
+  }
+  cloneAnimation(id)
+  {
+    let validId = false;
+    let lastId = 1;
+    let newId = -1;
+    this.animations.forEach(c=>{
+      if(c.id > lastId + 1 && newId < 0) newId = lastId + 1;
+      if(c.id == id) validId = true;
+      lastId = c.id;
+    });
+    if(newId < 0) newId = lastId + 1;
+    if(!validId) return -1;
+
+    let xmlAni = this.getAnimation(id).getXml();
+    xmlAni = xmlAni.replace(`id="${id}"`, `id="${newId}"`);
+    const newNode = new DOMParser().parseFromString(xmlAni, "text/xml").documentElement;
+    const importedNode = this.#xmlDoc.importNode(newNode, true);
+    const newAnim = new XMLAnimationsAnimation(importedNode);
+    newAnim.id = newId;
+    this.animations.push(newAnim);
+    return newId;
   }
   deleteAnimation(id)
   {

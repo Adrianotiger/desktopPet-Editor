@@ -219,7 +219,7 @@ class ImageTabClass extends TabClass
   {
     const node = input.name.toLowerCase();
     const value = input.value;
-    if(!XML.image[node])
+    if(typeof XML.image[node] == 'undefined')
     {
       console.error(`Node '${node}' not found in the header XML!`);
       return;

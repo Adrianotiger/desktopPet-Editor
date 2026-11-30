@@ -107,3 +107,43 @@
   background: linear-gradient(to bottom, #500, #833, #300);
   border-radius: 15px;
 }
+
+.contextmenu 
+{
+  min-width: 100px;
+  max-width: 200px;
+  min-height: 24px;
+  line-height: 24px;
+  background: linear-gradient(to right, #aad, #ddf);
+  color: black;
+  border-radius: 5px;
+  box-shadow: inset 3px 3px 3px #ddf, inset -3px -3px 3px #88c, 3px 3px 5px #005;
+  font-size: 13px;
+  position: absolute;
+  display: none;
+  padding: 3px;
+  z-index: 1005;
+  opacity: 0.0;
+  transition: opacity 0.2s linear;
+}
+
+.contextmenu:hover 
+{
+  opacity: 1.0;
+  display: inline-block;
+}
+
+.contextmenu table
+{
+  border-spacing: 0px;
+  margin:0 auto;
+  padding: 2px;
+  border-radius: 2px;
+  width:100%;
+  text-align: left;
+}
+
+.contextmenu table tr:hover
+{
+  background-color: #ff8;
+}

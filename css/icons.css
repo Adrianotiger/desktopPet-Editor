@@ -22,6 +22,11 @@
   height: 16px;
 }
 
+.icon24 {
+  width: 24px;
+  height: 24px;
+}
+
 .icondiv {
   width: 54px;
   height: 54px;
@@ -71,6 +76,7 @@
 .icon[data-icon="editsounds"]   { content: url("../icons/editsounds.png"); }
 .icon[data-icon="editadd"]   { content: url("../icons/editadd.png"); }
 .icon[data-icon="editclose"]   { content: url("../icons/editclose.png"); }
+.icon[data-icon="editclone"]   { content: url("../icons/editclone.png"); }
 .icon[data-icon="editdelete"]   { content: url("../icons/editdelete.png"); }
 .icon[data-icon="editremove"]   { content: url("../icons/editremove.png"); }
 .icon[data-icon="editfilter"]   { content: url("../icons/editfilter.png"); }
