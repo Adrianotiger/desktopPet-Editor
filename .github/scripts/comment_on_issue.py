@@ -24,17 +24,16 @@ Date: **{date}**
 ```text
 {logs}
 ```  
-
 """
 
 if not success:
-    body += f"""## Errors  
+    body += f"""
+## Errors  
     
-    ```text
-    {errors}
-    ```  
-    
-    """
+```text
+{errors}
+```  
+"""
 
 url = f"https://api.github.com/repos/{owner_repo}/issues/{issue_number}/comments"
 request = Request(
