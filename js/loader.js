@@ -17,7 +17,7 @@ window.addEventListener("load", ()=>{
 
 async function loaderScripts(div, tabDiv, divMain)
 {
-  const scripts = ["extra.message", "menu", "tab", "extra.console", "xml", "extra.contextmenu"];
+  const scripts = ["extra.message", "menu", "tab", "extra.console", "xml", "readme", "extra.contextmenu"];
   let loadedScripts = 0;
   div.textContent = `Loading scripts (0/${scripts.length})...`;
   scripts.forEach((s)=>{

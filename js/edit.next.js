@@ -29,6 +29,8 @@ class NextEditor
     ], parentDiv);
     this.next = [];
 
+    console.log(parent, parentDiv, options, subnode);
+
     let xsdAttr = []; 
     parent.xsd?.children[0]?.attributes?.forEach(ca=>{xsdAttr.push(ca.name);});
     if(xsdAttr.length == 0) parent.xsd?.choices[0]?.options[2]?.children[0].attributes?.forEach(ca=>{xsdAttr.push(ca.name);});
@@ -279,10 +281,28 @@ class NextEditor
         limit = _CN("select", {style:"padding:2px;"}, []);
         if(hasManyOptions) limit.style.maxWidth = "100px";
 
-        Object.entries(XMLValue.Only).forEach(([okey, oval]) => {
-          const so = _CN("option", {value:oval}, [okey], limit);
-          if(n.only == so.value) {so.selected = true; limit.value=so.value; }
+        let nodeName = null;
+        let nodeEnum = [];
+        (n.xsd.children[0]?.attributes ?? n.xsd.attributes).forEach(a=>{
+          if(a.name == "only")
+          {
+            nodeName = a.type;
+            nodeEnum = XSD.getSimpleTypeEnum(nodeName);
+          }
         });
+
+        nodeEnum = nodeEnum?.map(x => [x.value, x.documentation]);
+        if(nodeEnum)
+        {
+          nodeEnum.forEach(([okey, odoc]) => {
+            const so = _CN("option", {value:okey, title:odoc}, [okey], limit);
+            if(n.only == so.value) {so.selected = true; limit.value=so.value; }
+          });
+        }
+        else
+        {
+          n.only = "";
+        }
       }
 
       if(this.#options.attributes.includes("direction"))

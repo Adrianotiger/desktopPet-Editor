@@ -122,6 +122,7 @@ class SaveProjectFolderLocalClass extends SaveProjectFolderClass
     else
     {
       this.#save("animations.xml", xml, this.#backupOldFile);
+      if(README.hasChanged) this.#save("README.md", README.txt, this.#backupOldFile);
     }
   }
 
@@ -155,11 +156,6 @@ class SaveProjectFolderLocalClass extends SaveProjectFolderClass
           await fileHandleOld.move(trashHandle, filename3);
         }
       }
-      /*
-      else
-      {
-        filename = await this.#findValidName(filename);
-      }*/
 
       const fileHandle = await this.#currentProject.folder.getFileHandle(filename, { create: true });
       const writable = await fileHandle.createWritable();
@@ -183,6 +179,8 @@ class SaveProjectFolderLocalClass extends SaveProjectFolderClass
       const writable = await fileHandle.createWritable();
       await writable.write(readme);
       await writable.close();
+
+      README.setLoadText(readme);
 
       this.#currentProject.mdFile = true;
 

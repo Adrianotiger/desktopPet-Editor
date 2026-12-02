@@ -81,6 +81,25 @@ let Supabase = new class
     }
   }
 
+  waitLoaded()
+  {
+    return new Promise((res, rej)=>{
+      let it = 30;
+      let i = setInterval(()=>{
+        if(this.isScriptLoaded)
+        {
+          clearInterval(i);
+          res();
+        }
+        if(it-- < 0)
+        {
+          clearInterval(i);
+          rej();
+        }
+      }, 300);
+    });
+  }
+
   async getDirectoryFiles(path = "")
   {
     let storage = await this.#supabase.storage
@@ -125,6 +144,11 @@ let Supabase = new class
     return this.#supabase.functions.invoke('replace-animations-xml', {
       body: {content:xml, path:path}
     });
+  }
+
+  async uploadFiles(body)
+  {
+    return await this.#supabase.functions.invoke('github-attachment', {body});
   }
 
 } 

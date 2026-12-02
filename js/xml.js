@@ -331,7 +331,7 @@ const XML = new class
     return this.#xmlDoc.createElement(nodeName);
   }
 
-  getXml()
+  getXml(beautify=false)
   {
     const a = this.#animations;
     let ret = '<?xml version="1.0" encoding="utf-8"?>\n';
@@ -339,16 +339,18 @@ const XML = new class
     ret += `xmlns="${a.xmlns}" \n`;
     ret += `xmlns:xsi="${a.xsi}" \n`;
     ret += `xsi:schemaLocation="${a.schemaLocation}"> \n`;
-    ret += a.header.getXml();
-    ret += a.image.getXml();
+    ret += a.header.getXml(false, beautify?4:false);
+    ret += a.image.getXml(false, beautify?4:false);
     ["spawns", "animations", "childs", "sounds"].forEach(node=>{
       if(a[node])
       {
+        if(beautify) ret += "  ";
         ret += `<${node}>`;
         a[node].forEach(an=>{
-          ret += an.getXml();
+          ret += an.getXml(false, beautify?4:false);
         });
         ret += `</${node}>`;
+        if(beautify) ret += "\n";
       }
     });
     ret += "</animations>\n";
@@ -365,5 +367,5 @@ const XML = new class
 
   get xmlDoc() { return this.#xmlDoc }
   get xmlOriginalString() { return this.#xmlString; }
-  get xmlNewString() { return this.getXml(); }
+  get xmlNewString() { return this.getXml(false); }
 };

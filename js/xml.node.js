@@ -115,7 +115,7 @@ class XMLNode
     return new this.constructor(this.#xml.cloneNode(true));
   }
 
-  getXml(original = false)
+  getXml(original = false, beautify = false)
   {
     // Use the original DOM node when requested; otherwise rebuild the element from the
     // model's values and children so edited content can be exported.
@@ -127,7 +127,14 @@ class XMLNode
       this.attributes.length == 0) 
         return "";
 
-    let ret = `<${this.#nodeName}`;
+    let pad = "";
+    let pad2 = "";
+    if(beautify) {
+      pad2 = "\n" + pad.padStart(beautify+2, " ");
+      pad = "\n" + pad.padStart(beautify, " ");
+    }
+
+    let ret = `${pad}<${this.#nodeName}`;
     this.attributes.forEach(a=>{
       ret += ` ${a}="${this.values[a].original}"`;
     });
@@ -144,15 +151,15 @@ class XMLNode
           // If a value is the same as the default XSD value, we do not need to loose space, so we don't write it.
           else if(nodeVal.default == nodeVal.original && nodeVal.minoccurs == 0) ret += "";
           // Write node and value directly.
-          else ret += `<${xsdKey}>${nodeVal.original}</${xsdKey}>`;
+          else ret += `${pad2}<${xsdKey}>${nodeVal.original}</${xsdKey}>`;
         }
       }
       else if(Object.keys(this.nodes).includes(xsdKey))
       {
         this.nodes[xsdKey].forEach(nk=>{
           // A child may be plain text content (XMLValue) or another structured XMLNode.
-          if(nk instanceof XMLValue) ret += `<${xsdKey}>${nk.original}</${xsdKey}>`;
-          else ret += nk.getXml(false);
+          if(nk instanceof XMLValue) ret += `${pad2}<${xsdKey}>${nk.original}</${xsdKey}>`;
+          else ret += nk.getXml(false, beautify?beautify+2:false);
         });
       }
       else
@@ -169,7 +176,7 @@ class XMLNode
       }
     });
     
-    ret += `</${this.#nodeName}>`;
+    ret += `${pad}</${this.#nodeName}>`;
     return ret;
   }
 

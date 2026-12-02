@@ -46,24 +46,29 @@ const XSD = new class
   #elements = [];
   #groups = {};
   #complexTypes = {};
+  #simpleTypes = {};
+  #xsdString = "";
 
   constructor()
   {
   }
 
+  get string() { return this.#xsdString; }
+
   async fetchXSD()
   {
     let xsdPromise = await fetch("https://adrianotiger.github.io/desktopPet/Resources/animations.xsd");
-    let xsdString = await xsdPromise.text();
+    this.#xsdString = await xsdPromise.text();
 
     const parser = new DOMParser();
-    this.#xsdDoc = parser.parseFromString(xsdString, "text/xml");
+    this.#xsdDoc = parser.parseFromString(this.#xsdString, "text/xml");
 
     const schema = this.#xsdDoc.documentElement;
 
     this.#elements = [];
     this.#groups = {};
     this.#complexTypes = {};
+    this.#simpleTypes = {};
 
     // before parsing, get groups and complextypes
     for (const node of schema.children) {
@@ -78,6 +83,10 @@ const XSD = new class
       if (this.isElement(node, "complexType")) {
         const name = node.getAttribute("name");
         if(name) this.#complexTypes[name] = node;
+      }
+      else if (this.isElement(node, "simpleType")) {
+        const name = node.getAttribute("name");
+        if(name) this.#simpleTypes[name] = node;
       }
     }
 
@@ -350,5 +359,25 @@ const XSD = new class
         .find(x => x.localName === "documentation");
 
     return doc?.textContent?.trim() ?? "";
+  }
+
+  getSimpleTypeEnum(name)
+  {
+    const typeNode = this.#simpleTypes[name];
+    if(!typeNode)
+        return null;
+
+    const restriction = [...typeNode.children]
+        .find(n => n.localName === "restriction");
+
+    if(!restriction)
+        return null;
+
+    return [...restriction.children]
+        .filter(n => n.localName === "enumeration")
+        .map(n => ({
+            value: n.getAttribute("value"),
+            documentation: this.getDocumentation(n)
+        }));
   }
 }

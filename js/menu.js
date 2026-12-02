@@ -63,7 +63,7 @@ class Submenu
 const Menu = new class
 {
   div = null;
-  #submenusItems = ["files", "animations", "tools", "help", "tab"];
+  #submenusItems = ["files", "animations", "project", "tools", "help", "tab"];
   #menuMainDiv = null;
   #menuSubDiv = null;
   #menuTabDiv = null;

@@ -118,6 +118,7 @@
       toolbar: options.toolbar !== false,
       buttons: options.buttons || ['bold', 'italic', 'underline', 'heading', 'list', 'link', 'linebreak', 'undo'],
       theme: options.theme || 'light',
+      simpleEditor: options.simpleEditor || false,
       placeholder: options.placeholder || 'Start typing...',
       onChange: options.onChange || null,
       className: options.className || '',
@@ -127,6 +128,7 @@
     this.lastContent = '';
     this.undoStack = [];
     this.maxUndoSize = 50;
+    this.br = this.options.simpleEditor ? "[br]" : "  \n";
 
     injectStyles();
     this._build();
@@ -209,13 +211,16 @@
   SimpleEditor.prototype._formatToHTML = function (text) {
     var html = this._escapeHtml(text);
 
-    // [br] → <br>
-    html = html.replace(/\[br\]/gi, '<br>');
+    if (this.options.simpleEditor)
+    {
+      // [br] → <br>
+      html = html.replace(/\[br\]/gi, '<br>');
 
-    // [link:url] → <a>
-    html = html.replace(/\[link:([^\]]+)\]/gi, function (_, url) {
-      return '<a href="' + url + '">' + url + '</a>';
-    });
+      // [link:url] → <a>
+      html = html.replace(/\[link:([^\]]+)\]/gi, function (_, url) {
+        return '<a href="' + url + '">' + url + '</a>';
+      });
+    }
 
     if (this.options.markdown) {
       // Headings (must run before inline)
@@ -251,7 +256,7 @@
       return '[link:' + url + ']';
     });
 
-    text = text.replace(/<br\s*\/?>/gi, '[br]');
+    text = text.replace(/<br\s*\/?>/gi, this.br);
 
     if (this.options.markdown) {
       text = text.replace(/<h3>([\s\S]*?)<\/h3>/gi, '### $1');
@@ -278,6 +283,7 @@
   SimpleEditor.prototype._domToFormat = function (root) {
     var result = '';
     var self = this;
+    const br = this.br;
 
     function walk(node) {
       if (node.nodeType === 3) { // TEXT
@@ -291,7 +297,7 @@
 
       switch (tag) {
         case 'br':
-          result += '[br]';
+          result += br;
           break;
 
         case 'a': {
@@ -335,19 +341,19 @@
         case 'h1':
           if (self.options.markdown) result += '# ';
           for (i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
-          result += '[br]';
+          //result += br;
           break;
 
         case 'h2':
           if (self.options.markdown) result += '## ';
           for (i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
-          result += '[br]';
+          //result += br;
           break;
 
         case 'h3':
           if (self.options.markdown) result += '### ';
           for (i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
-          result += '[br]';
+          //result += br;
           break;
 
         case 'ul':
@@ -356,14 +362,14 @@
             if (child.tagName && child.tagName.toLowerCase() === 'li') {
               result += '- ';
               for (var j = 0; j < child.childNodes.length; j++) walk(child.childNodes[j]);
-              result += '[br]';
+              //result += br;
             }
           }
           break;
 
         case 'div':
         case 'p':
-          if (result.length > 0 && result.slice(-4) !== '[br]') result += '[br]';
+          if (result.length > 0 && result.slice(-4) !== '[br]') result += br;
           for (i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
           break;
 
@@ -467,7 +473,7 @@
       document.execCommand('insertHTML', false, '<br>');
       this._triggerChange();
     } else {
-      this._insertAtCursor('[br]');
+      this._insertAtCursor(this.br);
     }
   };
 
@@ -510,6 +516,7 @@
       italic:    { icon: '<em>I</em>',       title: 'Italic',      action: function () { self.insertItalic(); } },
       underline: { icon: '<u>U</u>',        title: 'Underline',   action: function () { self.insertUnderline(); } },
       heading:   { type: 'select', title: 'Heading', options: [
+        { value: 'p', label: 'Format' },
         { value: 'p', label: 'Normal' },
         { value: 'h1', label: 'H1' },
         { value: 'h2', label: 'H2' },

@@ -1,3 +1,7 @@
+/*
+INPUT is a helper class for adding a input field in the HTML DOM and connect it directly to the XML.
+It shows also the help, adding a ?-mark inside the input field.
+*/
 const INPUT = new class
 {
   #div = null;

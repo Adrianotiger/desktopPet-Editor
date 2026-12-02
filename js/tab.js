@@ -48,6 +48,8 @@ var Tabs = new class
     this.#tabItems = this.#tabItems.concat(["file.open", "file.save", "file.export", "file.import"]);
     // Animations
     this.#tabItems = this.#tabItems.concat(["ani.header", "ani.image", "ani.spawns", "ani.animations", "ani.animation", "ani.childs", "ani.sounds"]);
+    // Project
+    this.#tabItems = this.#tabItems.concat(["proj.readme", "proj.xml"]);
     // Tools
     this.#tabItems = this.#tabItems.concat(["tools.xmlviewer", "tools.dotviewer"]);
     // Help

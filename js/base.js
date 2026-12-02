@@ -35,7 +35,7 @@ function xmlAttrGet(node, name)
 {
   const n = node.attributes[name];
   if(!n) {console.error(`Attribute '${name}' attribute not found on node.`, node); return null;}
-  if(!n.textContent) {console.error(`no attribute value found on node.`, node); return null;}
+  if(n.textContent == null) {console.error(`no attribute value found on node.`, node); return null;}
   return n.textContent;
 }
 

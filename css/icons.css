@@ -51,6 +51,18 @@
   color: var(--text-main);
 }
 
+.iconalive {
+  animation: iconAlive 3s ease-in-out infinite;
+}
+
+@keyframes iconAlive {
+  0%   {filter: saturate(1.0) drop-shadow(0px 0px 0px #ffa);}
+  5%   {filter: saturate(1.8) drop-shadow(0px 0px 5px #ffa);}
+  10%  {filter: saturate(0.5) drop-shadow(0px 0px 0px #ffa);}
+  15%  {filter: saturate(1.6) drop-shadow(0px 0px 5px #ffa);}
+  50%  {filter: saturate(1.0) drop-shadow(0px 0px 0px #ffa);}
+}
+
 .icon[data-icon="sheep"] { content: url("../icons/sheep.png"); }
 .icon[data-icon="openproject"]   { content: url("../icons/openproject.png"); }
 .icon[data-icon="fileopen"]   { content: url("../icons/fileopen.png"); }
@@ -93,5 +105,10 @@
 .icon[data-icon="import"]   { content: url("../icons/import.png"); }
 .icon[data-icon="export"]   { content: url("../icons/export.png"); }
 .icon[data-icon="exportani"]   { content: url("../icons/exportani.png"); }
+.icon[data-icon="exportxml"]   { content: url("../icons/exportxml.png"); }
+.icon[data-icon="exportzip"]   { content: url("../icons/exportzip.png"); }
+.icon[data-icon="exportgithub"]   { content: url("../icons/exportgithub.png"); }
 .icon[data-icon="importani"]   { content: url("../icons/importani.png"); }
 .icon[data-icon="tools"]   { content: url("../icons/tools.png"); }
+.icon[data-icon="project"]   { content: url("../icons/projects.png"); }
+.icon[data-icon="projects"]   { content: url("../icons/project.png"); }

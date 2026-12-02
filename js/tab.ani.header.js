@@ -105,6 +105,7 @@ class HeaderTabClass extends TabClass
       theme: 'light',
       markdown: true,
       toolbar: true,
+      simpleEditor: true,
       /*buttons: ['bold','italic','underline','heading','list','link','linebreak','undo'],*/
       buttons: ['link','linebreak','undo'],
       maxheight:"30vh",
