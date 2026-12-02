@@ -32,7 +32,7 @@ for url in urls:
         filename = "icon.png"
     elif "assets" in url:
         filename = "icon.png"
-    else
+    else:
         filename = clean_url
 
     filepath = os.path.join(target_dir, filename)
