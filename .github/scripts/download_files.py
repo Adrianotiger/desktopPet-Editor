@@ -10,14 +10,30 @@ urls = re.findall(
     body
 )
 
+# Fall back to the signed Supabase links used by the submission form.
+if not urls:
+    urls = re.findall(
+        r'https://jurrsvjhvldxcbtrvdrf\.supabase\.co/storage/v1/object/sign/issue_files/[^\s")>]+',
+        body
+    )
+
 # Temp folder
 target_dir = "submission"
 os.makedirs(target_dir, exist_ok=True)
 
 for url in urls:
-    filename = url.split("/")[-1]
-    if "assets" in url:
+    clean_url = (url.split("?", 1)[0].rsplit("/", 1)[-1]).lower()
+    
+    if "animations" in clean_url:
+        filename = "animations.xml"
+    elif "readme" in clean_url:
+        filename = "README.md"
+    elif "icon" in clean_url:
         filename = "icon.png"
+    elif "assets" in url:
+        filename = "icon.png"
+    else:
+        filename = clean_url
 
     filepath = os.path.join(target_dir, filename)
 
