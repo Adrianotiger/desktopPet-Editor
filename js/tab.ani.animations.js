@@ -200,6 +200,25 @@ class AnimationsTabClass extends TabClass
       const i = _CN("i", {}, [`[${ani.id}]`]);
       const s = _CN("span", {}, [ani.name]);
       const b = _CN("button", {class:"anidiv", style:`--box-width:${w};--box-height:${h}`}, [canv.getCanvas(), i, s], this.div);
+      const cm = new ContextMenu(b);
+      cm.addMenu("folderopen", "Open", ()=>{
+        const a = XML.getAnimation(ani.id);
+        Menu.execute("animation", {ani:a});
+      });
+      cm.addMenu("editclone", "Clone", ()=>{
+        const a = XML.getAnimation(ani.id);
+        Menu.execute("animation", {ani:a});
+        setTimeout(()=>{
+          AnimationTab.cloneAnimation();
+        }, 500);
+      });
+      cm.addMenu("editdelete", "Delete", ()=>{
+        const a = XML.getAnimation(ani.id);
+        Menu.execute("animation", {ani:a});
+        setTimeout(()=>{
+          AnimationTab.removeAnimation();
+        }, 500);
+      });
       
       if(ani.id >= this.#nextId) this.#nextId = ani.id + 1;
 

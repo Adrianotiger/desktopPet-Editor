@@ -91,17 +91,23 @@ class FormulaPreviewClass
   
   update(x, y)
   {
-    this.image.x = this.screen.x + (x??0);
-    this.image.y = this.screen.y + (y??0);
-
     const ctx = this.canv.getContext("2d");
     ctx.fillStyle = "#888";
     ctx.fillRect(0, 0, this.canv.width, this.canv.height);
     ctx.drawImage(this.screen.i, 100, 100);
 
     ctx.fillStyle = "Magenta";
-    ctx.fillRect(this.image.x, this.image.y, this.image.w, this.image.h);
-    
+
+    let x2 = x ?? [0];
+    let y2 = y ?? [0];
+
+    x2.forEach(x=>{
+      y2.forEach(y=>{
+        this.image.x = this.screen.x + x;
+        this.image.y = this.screen.y + y;
+        ctx.fillRect(this.image.x, this.image.y, this.image.w, this.image.h);
+      });
+    });
   }
 }
 
@@ -119,6 +125,9 @@ const Formula = new class
     random: "random",
     randS: "randS"
   });
+
+  // See: https://github.com/Adrianotiger/desktopPet/discussions/198
+  formulaRegex = /^(?!.*[^a-zA-Z0-9+\-*/%().\s])(?!.*\b(?!(?:screen[WH]|area[WH]|image[WHXY]|random|randS|int)\b)[a-zA-Z]+\b)(?!.*\.\s*\.)(?!.*[*\/%]\s*[*\/%])(?!.*[*\/%]\s*$)(?=.*(?:screen[WH]|area[WH]|image[WHXY]|random|randS|-?(?:\d+(?:\.\d+)?|\.\d+))).+$/;
 
   constructor()
   {
@@ -174,6 +183,7 @@ const Formula = new class
     let dropdown = new DropDownClass(content);
 
     let values = {x:node.xOriginal, y:node.yOriginal};
+    let prev = {x:[], y:[]};
     
     Msg.show({title, content, buttons}, ()=>{
       inputOrigin.value = input.value;
@@ -194,6 +204,24 @@ const Formula = new class
         );
       }
       dropdown.update(items);
+
+      values[inputOrigin.name] = this.evaluateFormula(input, errorDiv, preview);
+      if(values[inputOrigin.name] != null && (inputOrigin.name == 'x' || inputOrigin.name == 'y'))
+      {
+        if(values[inputOrigin.name]) 
+        {
+          prev[inputOrigin.name] = [];
+          if(input.value.indexOf("random") >= 0)
+          {
+            for(let j=0;j<100;j++) prev[inputOrigin.name].push(this.evaluateFormula(input.value.replace("random", j), errorDiv, preview));
+          }
+          else
+          {
+            prev[inputOrigin.name].push(this.evaluateFormula(input.value, errorDiv, preview));
+          }
+          preview.update(prev.x, prev.y);
+        }
+      }
     });
 
     input.addEventListener("keydown", (ev)=>{
@@ -205,6 +233,11 @@ const Formula = new class
           case "ArrowLeft": return;
           case "ArrowRight": return;
           case "Backspace": return;
+          case "Delete": return;
+          case "End": return;
+          case "Home": return;
+          case " ": return;
+          case "Control": return;
         }
         ev.preventDefault();
         ev.stopPropagation();
@@ -215,8 +248,6 @@ const Formula = new class
           case "Enter": 
             this.#insertText(input, dropdown.enter()); 
             dropdown.update([]);
-            values[inputOrigin.name] = this.evaluateFormula(input, errorDiv, preview);
-            preview.update(values.x, values.y);
             break;
           default:
             console.log(ev); break;
@@ -228,12 +259,27 @@ const Formula = new class
     setTimeout(()=>{
       input.selectionStart = input.value.length;
       input.focus();
-      if(values.x) values.x = this.evaluateFormula(values.x, errorDiv, preview);
-      if(values.y) values.y = this.evaluateFormula(values.y, errorDiv, preview);
-      
-      values[inputOrigin.name] = this.evaluateFormula(input, errorDiv, preview);
-      preview.update(values.x, values.y);
     }, 500);
+
+    setTimeout(()=>{
+      let evaluated = false;
+      Object.keys(prev).forEach(k=>{
+        if(values[k]) 
+        {
+          evaluated = true;
+          if(values[k].indexOf("random") >= 0)
+          {
+            for(let j=0;j<100;j++) prev[k].push(this.evaluateFormula(values[k].replace("random", j), errorDiv, preview));
+          }
+          else
+          {
+            prev[k].push(this.evaluateFormula(values[k], errorDiv, preview));
+          }
+        }
+      });
+      if(!evaluated) this.evaluateFormula(input.value, errorDiv, preview);
+      preview.update(prev.x, prev.y);
+    }, 200);
   }
 
   #lastWord(inp)
@@ -304,15 +350,33 @@ const Formula = new class
       _CN("td", {}, [_CN("span", {}, ["randS"])]),
       _CN("td", {}, ["Like random, but with the same value for the entire spawn"])
     ], table);
+
+    _CN("tr", {}, [_CN("th", {colspan:2}, ["Accepted Operations"])], table);
+    _CN("tr", {}, [
+      _CN("td", {}, [_CN("span", {}, ["+-*/ %"])]),
+      _CN("td", {}, ["Base math"])
+    ], table);
+    _CN("tr", {}, [
+      _CN("td", {}, [_CN("span", {}, ["( )"])]),
+      _CN("td", {}, ["group"])
+    ], table);
+    _CN("tr", {}, [
+      _CN("td", {}, [_CN("span", {style:"font-style:italic;"}, ["SPACE"])]),
+      _CN("td", {}, ["ignored"])
+    ], table);
+    _CN("tr", {}, [
+      _CN("td", {}, [_CN("span", {}, ["(int)(...)"])]),
+      _CN("td", {}, ["Convert to int"])
+    ], table);
   }
 
   evaluateFormula(inp, errorDiv, preview)
   {
     this.showError(errorDiv, "");
-    let formula = (typeof inp == "string") ? inp.trim() : inp.value.trim();
+    let formula = (typeof inp == "number") ? "" + inp : ((typeof inp == "string") ? inp.trim() : inp.value.trim());
     
     // 1. Check for invalid characters
-    if (!/^[a-zA-Z0-9\s\+\-\*\/\(\)\.]+$/.test(formula)) {
+    if (!this.formulaRegex.test(formula)) {
       this.showError(errorDiv, "Invalid characters in formula.");
       return;
     }
@@ -346,11 +410,6 @@ const Formula = new class
     try {
       let result = new Function('return ' + jsFormula)();
       return result;
-      //jsResultEl.textContent = result;
-      //jsResultEl.classList.remove('error-text');
-      
-      // C# integer casting truncates towards zero, exactly like JS Math.trunc
-      //csharpResultEl.textContent = result; 
 
     } catch (e) {
       this.showError(errorDiv, "Syntax error in formula.");

@@ -8,23 +8,16 @@ class ProjectMenuClass extends Submenu
 
     this.icons.push(new SubmenuIcon("filexml", "Validate XML", ()=>{}));
 
+    this.icons.push(new SubmenuIcon("checks", "Check Animations", ()=>{}));
+
     
     document.body.addEventListener("xml", ev=>{
-      if(ev?.detail?.action == "load") {
-        //Menu.openSubMenu(this);
-        if(OpenTab.projectFolder.projType == "local")
-        {
-          Menu.enableSubmenu(['Readme']);
-        }
-        else
-        {
-          Menu.disableSubmenu(['Readme']);
-        }
-        
+      if(ev?.detail?.action == "load") {        
+        Menu.enableSubmenu(['Validate XML', 'Check Animations']);
       }
     });
 
-    Menu.disableSubmenu(['Readme', 'Readme']);
+    Menu.disableSubmenu(['Readme', 'Validate XML', 'Check Animations']);
   }
   
   

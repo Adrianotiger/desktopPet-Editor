@@ -193,11 +193,15 @@ class OpenTabClass extends TabClass
     {
       setTitle(0, ` - [${this.#currentProject.projType}] `);
       setTitle(1, (this.#currentProject.folder?.name??"?") + "-project");
+
+      if(this.#currentProject.readme) Menu.enableSubmenu(['Readme']);
     }
     else
     {
       setTitle(0, " - [single]");
       setTitle(1, "animations.xml");
+
+      if(this.#currentProject.readme) Menu.disableSubmenu(['Readme']);
     }
       
     console.log("File opened via API:", file.name);

@@ -112,3 +112,4 @@
 .icon[data-icon="tools"]   { content: url("../icons/tools.png"); }
 .icon[data-icon="project"]   { content: url("../icons/projects.png"); }
 .icon[data-icon="projects"]   { content: url("../icons/project.png"); }
+.icon[data-icon="checks"]   { content: url("../icons/checks.png"); }

@@ -121,6 +121,7 @@ const XML = new class
     animationsElement.querySelectorAll('animation').forEach(an=>{
       this.#animations.animations.push(new XMLAnimationsAnimation(an));
     });
+    this.#animations.animations = this.#animations.animations.sort((a, b) => a.id - b.id);
     this.#animations.childs = [];
     childsElement?.querySelectorAll('child').forEach(an=>{
       this.#animations.childs.push(new XMLAnimationsChild(an));
@@ -218,6 +219,16 @@ const XML = new class
       return true;
     }
     return false;
+  }
+  refactorAnimation(id, newId)
+  {
+    let updated = 0;
+    this.spawns.forEach(s=>{updated += s.refactorAnimation(id, newId)});
+    this.childs.forEach(c=>{updated += c.refactorAnimation(id, newId)});
+    this.sounds.forEach(s=>{updated += s.refactorAnimation(id, newId)});
+    this.animations.forEach(a=>{updated += a.refactorAnimation(id, newId)});
+    this.#animations.animations = this.animations.sort((a, b) => a.id - b.id);
+    return updated;
   }
   getSpawn(id)
   {

@@ -124,6 +124,8 @@
   padding: 3px;
   z-index: 1005;
   opacity: 0.0;
+  white-space: nowrap;
+  padding-right: 5px;
   transition: opacity 0.2s linear;
 }
 

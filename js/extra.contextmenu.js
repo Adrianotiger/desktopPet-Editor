@@ -12,9 +12,12 @@ class ContextMenu {
 
     parent.addEventListener('contextmenu', (event) => {
       event.preventDefault();
+      event.stopPropagation();
 
-      this.#menu.style.left = (event.clientX - 50) + "px";
-      this.#menu.style.top = (event.clientY - 18) + "px";
+      const rect = parent.getBoundingClientRect();
+      this.#menu.style.left = (event.clientX - rect.left - 50) + "px";
+      this.#menu.style.top  = (event.clientY - rect.top - 18) + "px";
+
       this.#menu.style.display = "inline-block";
 
       setTimeout(()=>{
@@ -37,7 +40,9 @@ class ContextMenu {
     else
       _CN("td", {}, [" "], tr);
     _CN("td", {}, [text], tr);
-    tr.addEventListener("click", ()=>{
+    tr.addEventListener("click", (e)=>{
+      e.stopPropagation();
+      e.preventDefault();
       func();
       this.hide();
     });

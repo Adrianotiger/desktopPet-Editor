@@ -49,6 +49,22 @@ class XMLAnimationsChild extends XMLNode
       new XMLAnimationsChildNext(xmlNodeGet(xml, 'next'), path)
     );
   }
+
+  refactorAnimation(oldId, newId)
+  {
+    let changed = false;
+    if(this.next == oldId) 
+    {
+      this.next = newId;
+      changed = true;
+    }
+    if(this.animationid == oldId)
+    {
+      this.animationid = newId;
+      changed = true;
+    }
+    return changed ? 1 : 0;
+  }
   
   get id() { return this.getValue("animationid"); }
   set id(value) { this.setValue("animationid", value); }

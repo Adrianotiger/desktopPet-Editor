@@ -160,6 +160,23 @@ class XMLAnimationsAnimation extends XMLNode
   get gravity() { return this.getNode("gravity")[0]; }
   get interact() { return this.getNode("interact")[0]; }
 
+  refactorAnimation(oldId, newId)
+  {
+    let changed = false;
+    if(this.id == oldId) 
+    {
+      this.id = newId;
+      changed = true;
+    }
+    ["sequence", "border", "gravity", "interact"].forEach(key=>{
+      this[key].next.forEach(n=>{
+        if(n.value == oldId) {n.value = newId; changed = true;}
+      });
+    });
+
+    return changed ? 1 : 0;
+  }
+
   getTotalProbability(node, filter)
   {
     let ret = 0;

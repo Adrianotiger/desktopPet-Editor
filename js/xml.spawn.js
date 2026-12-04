@@ -37,6 +37,16 @@ class XMLAnimationsSpawn extends XMLNode
       );
     });
   }
+
+  refactorAnimation(oldId, newId)
+  {
+    if(this.next == oldId) 
+    {
+      this.next = newId;
+      return 1;
+    }
+    return 0;
+  }
   
   get id() { return this.getValue("id"); }
   set id(value) { this.setValue("id", value); }

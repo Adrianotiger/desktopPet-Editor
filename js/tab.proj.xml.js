@@ -34,6 +34,8 @@ class ValidateXMLTabClass extends TabClass
     console.log(xsdDoc);
     console.log(validator);
 
+    this.div.innerHTML = "<h2>LibXML2 Loaded</h2><br><br>";
+
     try {
       let res = validator.validate(xmlDoc);
       console.log(res, validator);

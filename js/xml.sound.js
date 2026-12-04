@@ -31,7 +31,16 @@ class XMLAnimationsSound extends XMLNode
       xmlNodeGet(xml, 'base64')??"", 
       XMLValue.Type.CDATA
     );
+  }
 
+  refactorAnimation(oldId, newId)
+  {
+    if(this.animationid == oldId) 
+    {
+      this.animationid = newId;
+      return 1;
+    }
+    return 0;
   }
   
   get id() { return this.getValue("animationid"); }

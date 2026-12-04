@@ -105,6 +105,19 @@ class FrameEditor
       const b = _CN("b", {}, [`-${f}-`]);
       const im = _CN("img", {src:XML.getImage(f).src});
       const s = _CN("span", {draggable:"true", "data-index":j}, [im, b, em], this.#div);
+      const cm = new ContextMenu(s);
+      cm.addMenu("editclone", "Copy here", ()=>{
+        this.frames.splice(j, 0, [f]);
+        this.#renderFrames();
+      });
+      cm.addMenu("editclone", "Copy at end", ()=>{
+        this.frames.push(f);
+        this.#renderFrames();
+      });
+      cm.addMenu("editdelete", "Delete", ()=>{
+        this.frames.splice(j, 1);
+        this.#renderFrames();
+      });
 
       //this.#seq.frame.push(new XMLValue(f, XMLValue.Type.INT));
       newFrames.push(new XMLValue(f, XMLValue.Type.INT));

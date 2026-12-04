@@ -40,31 +40,11 @@ class AnimationTabClass extends TabClass
     }
 
     TabMenu.addIcon("editdelete", "Delete", ()=>{
-      const refs = this.#currentAni.getAnimationReferences();
-      if(refs.length > 0)
-      {
-        let p = _CN("p", {}, [`There ${refs.length==1?"is":"are"} ${refs.length} references to this animation!`, _CN("br"), "Remove the next animation(s) first:"]);
-        let ul = _CN("ul", {style:"text-align:left;"}, [], p);
-        for(let j=0;j<Math.min(10, refs.length);j++) _CN("li", {}, [refs[j] + " - " + XML.getAnimation(refs[j]).name], ul);
-        Msg.show({title:"References to this animation", content:p})
-      }
-      else
-      {
-        if(XML.deleteAnimation(this.#currentAni.id))
-        {
-          AnimationsTab.reload();
-          Menu.execute("animations");
-        }
-      }
+      this.removeAnimation();
     });
 
     TabMenu.addIcon("editclone", "Clone", ()=>{
-      const newid = XML.cloneAnimation(this.#currentAni.id);
-      console.log("Animation cloned with ID " + newid);
-      XML.getAnimation(newid).name = this.#currentAni.name + "_cloned";
-      
-      AnimationsTab.reload();
-      Menu.execute("animations");
+      this.cloneAnimation();
     });
 
     TabMenu.addIcon("filesave", "Save&Close", ()=>{
@@ -134,6 +114,72 @@ class AnimationTabClass extends TabClass
     this.#editors.forEach(ed=>{ed.stopAnimations();});
   }
 
+  removeAnimation()
+  {
+    const refs = this.#currentAni.getAnimationReferences();
+    if(refs.length > 0)
+    {
+      let p = _CN("p", {}, [`There ${refs.length==1?"is":"are"} ${refs.length} references to this animation!`, _CN("br"), "Remove the next animation(s) first:"]);
+      let ul = _CN("ul", {style:"text-align:left;"}, [], p);
+      for(let j=0;j<Math.min(10, refs.length);j++) _CN("li", {}, [refs[j] + " - " + XML.getAnimation(refs[j]).name], ul);
+      Msg.show({title:"References to this animation", content:p})
+    }
+    else
+    {
+      if(XML.deleteAnimation(this.#currentAni.id))
+      {
+        AnimationsTab.reload();
+        Menu.execute("animations");
+      }
+    }
+  }
+
+  cloneAnimation()
+  {
+    const newid = XML.cloneAnimation(this.#currentAni.id);
+    console.log("Animation cloned with ID " + newid);
+    XML.getAnimation(newid).name = this.#currentAni.name + "_cloned";
+    
+    AnimationsTab.reload();
+    Menu.execute("animations");
+  }
+
+  refactorAnimation()
+  {
+    let div = _CN("div", {}, [
+      _CN("p", {}, ["Refactoring the ID will change the ID of all linked animations (spawn, childs, sounds and 'next' from other animations)."]),
+      _CN("p", {}, ["It is usefull, if you want to have some animations grouped on nearby numbers."]),
+      _CN("p", {}, ["Available IDs (only unused ID can be used):"])
+    ]);
+    let sel = _CN("select", {style:"width:200px;margin:10px;"}, [], div);
+    let aniId = 1;
+    let freeIds = [];
+
+    XML.animations.forEach(a=>{
+      if(a.id > aniId)
+        while(aniId < a.id) freeIds.push(aniId++);
+      aniId = a.id + 1;
+    });
+    freeIds.push(aniId++);
+    freeIds.push(aniId++);
+    freeIds.push(aniId++);
+    freeIds.forEach(fid=>{_CN("option", {value:fid}, ["id: " + fid], sel)});
+    sel.value = freeIds[0];
+
+    Msg.show({title:"Refactoring with new ID", content:div, buttons:["Refactor", "Cancel"]}, ()=>{
+      const idOld = this.#currentAni.id;
+      let updated = XML.refactorAnimation(idOld, sel.value);
+      setTimeout(()=>{
+        Msg.show({title:"Refactored", content:`XML was updated. ${updated} nodes where updated changing the id from ${idOld} to ${sel.value}.`}, ()=>{
+          this.#preventClosingIfChanged = false;
+          Tabs.removeTop();
+          AnimationsTab.reload();
+        });
+      }, 200);
+    });
+
+  }
+
   saveAndClose()
   {
     // Reparse the edited copy so the shared document receives a fresh model backed by
@@ -169,12 +215,19 @@ class AnimationTabClass extends TabClass
     // The preview and all controls below are wired to the working copy, not the original.
     const canv = new AniCanvasClass(ani, XML.getImage().getFrameWidth(), XML.getImage().getFrameHeight());
     const baseInfo = _CN("div", {class:"infobox aniinfobox", style:"width:20vw;height:30vh;position:relative;"}, [_CN("h3", {}, ["Animation Key"])], this.div);
-    const sel = _CN("select", {name:"id"}, [_CN("option", {}, [ani.id])]);
+    const sel = _CN("select", {name:"id"}, [_CN("option", {value:ani.id}, [ani.id]), _CN("option", {value:"r"}, ["REFACTOR"])]);
     const inputId =  _CN("input", {type:"text", name:"name", value:ani.name, placeholder:"Unique name"});
     const canvCont = _CN("div", {style:"position:absolute;bottom:-2px;left:0px;width:20vw;height:15vh;"}, [canv.getCanvas()], baseInfo);
     canvCont.addEventListener("click", ()=>{
       this.#isAnimating = !this.#isAnimating;
       this.#canv.animate(this.#isAnimating);
+    });
+    sel.addEventListener("change", ()=>{
+      if(sel.value == "r")
+      {
+        sel.value = ani.id;
+        this.refactorAnimation();
+      }
     });
     
     _CN("div", {}, [_CN("span", {style:"width:50px;display:inline-block;"}, ["Id:"]), sel], baseInfo);

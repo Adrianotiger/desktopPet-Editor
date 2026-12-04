@@ -163,7 +163,7 @@ class OpenProjectFolderGitHubClass extends OpenProjectFolderClass
       this.folderDiv.innerHTML = "";
 
       this.#input = _CN("input", {type:"url", placeholder:"https://github.com/owner/repository", style:"width:70vw;margin:5px;"}, [], this.folderDiv);
-      this.#input.value = localStorage.getItem("github-pet-source") || "https://github.com/Adrianotiger/desktopPet";
+      this.#input.value = localStorage.getItem("github-pet-source") || "https://github.com/Adrianotiger/desktopPet-Editor/tree/main/testpets/";
       this.#input.addEventListener("keydown", ev=>{ if(ev.key === "Enter") this.buttonPressed(this.#input.value); });
       _CN("button", {}, ["Search"], this.folderDiv).addEventListener("click", ()=>{
         this.buttonPressed(this.#input.value);
@@ -229,6 +229,11 @@ class OpenProjectFolderGitHubClass extends OpenProjectFolderClass
       {
         p.files.push("icon.png");
         p.icon = icon;
+      }
+      const readme = await this.getFile(p, "README.md");
+      if(readme)
+      {
+        p.files.push("README.md");
       }
     }));
   }

@@ -299,9 +299,10 @@ class NextEditor
             if(n.only == so.value) {so.selected = true; limit.value=so.value; }
           });
         }
-        else
+        else if(n.only != "none")
         {
-          n.only = "";
+          console.error("Node NEXT does not have enum " + n.only + ", will change to `none`");
+          n.only = "none";
         }
       }
 

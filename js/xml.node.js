@@ -112,7 +112,14 @@ class XMLNode
     if(!this.#xml) throw new Error(`Cannot clone ${this.constructor.name} without its source XML`);
     // Reconstruct this same model type from a deep copy, keeping the clone independent
     // from changes made to the original DOM tree.
-    return new this.constructor(this.#xml.cloneNode(true));
+    // DO NOT COPY FROM ORIGINAL XML, as it could be refactored to another id!
+    //return new this.constructor(this.#xml.cloneNode(true));
+    const temp2 = new DOMParser().parseFromString(
+      this.getXml(), 
+      "text/xml"
+    ).documentElement;
+    const temp3 = XML.xmlDoc.importNode(temp2, true);
+    return new this.constructor(temp3);
   }
 
   getXml(original = false, beautify = false)
