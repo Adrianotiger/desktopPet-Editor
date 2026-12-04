@@ -178,7 +178,7 @@ This is the Y offset. Sometimes a pet detects a border and you want to overlap t
 ***Opacity***
 This value will set an alpha over the entire pet. 1 is visible, 0 is invisible. Set a value between 0 and 1 and the animation will interpolate it from the start value up to the end value.  
 
-### NEXT (Sequence, Border, Gravity)
+### NEXT (Sequence, Border, Gravity, Interact)
 ![Animation Next](../help/screenshots/anianimation3.webp) 
 
 The sequence can be played until the end, but it can also break:
@@ -189,6 +189,7 @@ The sequence can be played until the end, but it can also break:
 Normally, the sequence is over without a break. At this point a `next sequence` animation will be selected to be played.  
 If a border (can be window, screen or taskbar) is detected, the animation will break and the `next border` animation will be loaded/played.  
 If gravity is present and the pet is in the "air", `next gravity` animation will be played. If there is an animation called `fall`, this animation will be played automatically if no `next gravity` is defined.  
+If a pet border is detected, also the `next interact` is analyzed. In this list, you can set the animation to play based on the animation id played by the other pet.  
 
 To edit the next animation, press on the 🗖-icon to maximize this section (or press the 🖉-icon).  
 ![Animation Next Edit](../help/screenshots/anianimation4.webp)  
@@ -229,8 +230,42 @@ There are many flags to set for the limit. The value you can set for each next-t
   - ~~`vertical screen`: only if on the screen border~~ 
   - ~~`vertical pet`: only if on another pet~~
   - ~~`vertical all`: on any vertical border~~
+- Interact next:
+  - `none`: default, play without any limit
+  - `horizontal taskbar`: only if the pet is on the taskbar
+  - `horizontal window`: only if the pet is on a window
+  - `horizontal screen`: only if the pet is on the screen border
+  - `horizontal all`: only if it is on the taskbar or window
+  - ~~`vertical window`: only if it is on the vertical window~~
+  - ~~`vertical screen`: only if on the screen border~~
+  - ~~`vertical pet`: only if on another pet~~
+  - ~~`vertical all`: on any vertical border~~
 
 If you have 3 `next sequence` with `none 20`, `none 20` and `taskbar 20` and the pet is on a window, the total for probability will be 40 and not 60.  
 At this point, you have 50% probability for the first animation and 50% probability for the second animation. The last animation will not be used for the calculation of probability.  
 If the per is on the taskbar, all 3 are used and so you have 33% for each animation to be played (as the total is 60 and probability 20).
 
+### CHILDS
+Every animation can spawn up to 1 child. For example a bubble, flower to eat or so.  
+This child will be played as a normal new pet until the animation sequence is over (and there is no NEXT on this child).  
+
+![Childs](../help/screenshots/anichilds.webp) 
+
+Steps: 
+1. set the animation to link this child  
+2. set x and y (use `imageX` and `imageY` as keywords) as they are the coordinate of the current pet in the screen
+3. set the animation to play  
+
+IMPORTANT: Be sure this animation will end after a while. The application will not remove them if the pet does not exit the border and has a endless loop.
+
+### SOUNDS
+Optionally, you can add some sound effects to your animation.  
+The sound is saved as base64 string inside the XML, so try to use short and small files (20~30kb, mono, 64-96kbs)  
+
+![Childs](../help/screenshots/anisounds.webp) 
+
+***Probability***  
+A value from 1 to 100%. It is the probability the sound will play when this animation is executed.  
+
+***Loop***  
+How many times the sound should be played. 0 = no loop. 1 = play twice...  

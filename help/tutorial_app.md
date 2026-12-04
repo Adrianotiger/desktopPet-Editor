@@ -33,7 +33,16 @@ If it is your first pet, please read the ***[Tutorial Intro](../help/tutorial_in
 - ![Header](../icons/editheader.png) [Edit header](../help/tutorial_editor_anim.md#Header)
 - ![Spritesheet](../icons/editspritesheet.png) [Edit spritesheet](../help/tutorial_editor_anim.md#Spritesheet)
 - ![Spawn](../icons/editspawns.png) [Edit spawns](../help/tutorial_editor_anim.md#Spawns)
-- ![Animations](../icons/editanimations.png) Edit animations
-- ![Children](../icons/editchilds.png) Edit children
-- ![Sounds](../icons/editsounds.png) Edit sounds
+- ![Animations](../icons/editanimations.png) [Edit animations](../help/tutorial_editor_anim.md#Animations)
+- ![Children](../icons/editchilds.png) [Edit children](../help/tutorial_editor_anim.md#Childs)
+- ![Sounds](../icons/editsounds.png) [Edit sounds](../help/tutorial_editor_anim.md#Sounds)
 
+### ![Project icon](../icons/project.png) Edit Project  
+
+- ![Readme](../icons/filereadme.png) [Edit README.md](../help/tutorial_editor_proj.md#Readme)
+- ![Validate](../icons/filexml.png) [Validate XML](../help/tutorial_editor_proj.md#Validate)
+- ![Checks](../icons/checks.png) [Check Animations](../help/tutorial_editor_proj.md#Check)
+
+### ![Tools](../icons/tools.png) Tools  
+- XML Viewer
+- DOT Viewer

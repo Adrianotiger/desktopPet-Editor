@@ -170,7 +170,8 @@ class XMLAnimationsAnimation extends XMLNode
     }
     ["sequence", "border", "gravity", "interact"].forEach(key=>{
       this[key].next.forEach(n=>{
-        if(n.value == oldId) {n.value = newId; changed = true;}
+        if(n.value == oldId) { n.value = newId; changed = true; }
+        if(n.hasKey("trigger") && n.trigger == oldId) { n.trigger = newId; changed = true; }
       });
     });
 

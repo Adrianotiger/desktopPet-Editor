@@ -71,6 +71,11 @@ class XMLNode
     return this.values[key].value;
   }
 
+  hasKey(key)
+  {
+    return Object.keys(this.values).includes(key);
+  }
+
   setValue(key, value)
   {
     // Only keys initialized by the node's constructor can be edited through this API.

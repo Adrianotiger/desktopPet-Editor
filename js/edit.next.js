@@ -87,6 +87,8 @@ class NextEditor
       let xml = XML.createElement("next");
       xml.setAttribute("probability", "100");
       xml.setAttribute("only", "none");
+      if(this.#options.attributes.includes("trigger")) xml.setAttribute("trigger", "1");
+      if(this.#options.attributes.includes("direction")) xml.setAttribute("direction", "ANY");
       xml.textContent = "1";
       let newNext = new XMLAnimationsNext(xml, this.#baseNode.path);
       this.next.push(newNext);
@@ -237,7 +239,7 @@ class NextEditor
       {
         trigger = new AniCanvasClass(XML.getAnimation(n.trigger), XML.getImage().getFrameWidth(), XML.getImage().getFrameHeight());
         div = _CN("div", {class:"aninextitem", draggable:"true", "data-index":j}, [
-          _CN("span", {style:"grid-row-end:1;"}, ["＋", trigger.getCanvas(), "=", c.getCanvas()])
+          _CN("span", {style:"grid-row:span 2;"}, ["＋", trigger.getCanvas(), "=", c.getCanvas()])
         ], this.#div);
       }
       else
