@@ -104,7 +104,7 @@ const XML = new class
     if(!imageElement) {console.error("IMAGE element missing"); return; }
     if(!spawnsElement) {console.error("SPAWNS element missing"); return; }
     if(!animationsElement) {console.error("ANIMATIONS element missing"); return; }
-    if(!childsElement) {console.error("CHILDS element missing"); return; }
+    if(!childsElement) {console.warn("CHILDS element missing");  }
     
     this.#xmlString = xmlString;
     
