@@ -121,7 +121,9 @@ const XML = new class
     animationsElement.querySelectorAll('animation').forEach(an=>{
       this.#animations.animations.push(new XMLAnimationsAnimation(an));
     });
-    this.#animations.animations = this.#animations.animations.sort((a, b) => a.id - b.id);
+    // Todo: add this once the online editor works at 100%
+    //       Until then, this will change the XML too much for the XML-Compare tool.
+    //this.#animations.animations = this.#animations.animations.sort((a, b) => a.id - b.id);
     this.#animations.childs = [];
     childsElement?.querySelectorAll('child').forEach(an=>{
       this.#animations.childs.push(new XMLAnimationsChild(an));

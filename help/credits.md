@@ -8,7 +8,7 @@ The editor was made, because many user beguns to use the eSheep application and 
 - [GitHub.com](https://github.com/) hosting this project and allowing me to write the code over `Codespaces`
 - [Supabase](https://supabase.com/) online webspace for user projects and temporary folder when uploading project to github
 - [chatGPT.com](https://chatgpt.com/) used to generate all the icons of this page
-- [Qwer.ai](https://chat.qwen.ai/) One of the best free AI to generate code. Used for:  
+- [Qwen.ai](https://chat.qwen.ai/) One of the best free AI to generate code. Used for:  
     - icon library to convert png to ico  
     - xml viewer  
     - header info editor  

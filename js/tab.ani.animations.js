@@ -199,7 +199,7 @@ class AnimationsTabClass extends TabClass
       const canv = new AniCanvasClass(ani, img.getFrameWidth(), img.getFrameHeight());
       const i = _CN("i", {}, [`[${ani.id}]`]);
       const s = _CN("span", {}, [ani.name]);
-      const b = _CN("button", {class:"anidiv", style:`--box-width:${w};--box-height:${h}`}, [canv.getCanvas(), i, s], this.div);
+      const b = _CN("button", {class:"anidiv", style:`--box-width:${w};--box-height:${h}`, title:ani.name}, [canv.getCanvas(), i, s], this.div);
       const cm = new ContextMenu(b);
       cm.addMenu("folderopen", "Open", ()=>{
         const a = XML.getAnimation(ani.id);
@@ -251,6 +251,20 @@ class AnimationsTabClass extends TabClass
       
       this.#buttons.forEach(b=>{
         b.c.animate();
+      });
+    }
+    if(XML.animations.length > 20)
+    {
+      const inp = _CN("input", {type:"text", value:""});
+      TabMenu.addIcon("editfilter", "Filter", ()=>{
+        setTimeout(()=>{inp.focus();}, 50);
+        Msg.show({title:"Filter animations", content:_CN("div", {}, [_CN("p", {}, ["Filter animations by key"]), inp]), buttons:["filter", "cancel"]}, ()=>{
+          [...this.div.getElementsByTagName("button")].forEach((butt)=>{
+            const txt = butt.getElementsByTagName("span")[0]?.textContent;
+            if(txt && txt.indexOf(inp.value) >= 0) butt.style.opacity = 1.0;
+            else butt.style.opacity = 0.3;
+          });
+        });
       });
     }
     TabMenu.addIcon("editadd", "Add animation", ()=>{

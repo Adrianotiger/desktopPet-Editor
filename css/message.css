@@ -149,3 +149,25 @@
 {
   background-color: #ff8;
 }
+
+.errordiv
+{
+  text-align:left;
+  cursor:pointer;
+  background-color:var(--danger);
+  border-radius:10px;
+  box-shadow:2px 2px 4px #800;
+  margin: 5px;
+  padding-left: 5px;
+}
+
+.warningdiv
+{
+  text-align:left;
+  cursor:pointer;
+  background-color:var(--gold-bg);
+  border-radius:10px;
+  box-shadow:2px 2px 4px #850;
+  margin: 5px;
+  padding-left: 5px;
+}

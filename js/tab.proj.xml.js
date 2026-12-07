@@ -48,7 +48,7 @@ class ValidateXMLTabClass extends TabClass
       if(Array.isArray(err.details))
       {
         err.details.forEach(errd=>{
-          _CN("div", {style:"text-align:left;cursor:pointer;background-color:var(--danger);border-radius:10px;box-shadow:3px 3px 3px #f00;"}, [
+          _CN("div", {class:"errordiv"}, [
             _CN("span", {style:"width:120px;display:inline-block;"}, [`line ${errd.line} `, _CN("sup", {}, [` lv.${errd.level}`])]),
             _CN("span", {style:""}, [errd.message])
           ], this.div).addEventListener("click", ()=>{

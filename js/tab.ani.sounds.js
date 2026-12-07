@@ -20,8 +20,6 @@ class SoundsTabClass extends TabClass
     this.#buttons = [];
     this.#currentSound = null;
 
-    this.#deleteAdded = false;
-
     _CN("h1", {}, ["Sounds"], this.div);
     _CN("hr", {style:"width:80%;margin:10px auto;"}, [], this.div);
     
@@ -78,7 +76,14 @@ class SoundsTabClass extends TabClass
 
     this.#soundDiv.innerHTML = "";
 
-    _CN("h2", {}, [`Sound #${sound.id}`, _CN("br")], this.#soundDiv);
+    //_CN("h2", {}, [`Sound #${sound.id}`, _CN("br")], this.#soundDiv);
+
+    const parentInfo = _CN("div", {class:"infobox aniinfobox", id:sound.id, style:`width:100%;position:relative;`}, [_CN("h3", {}, ["Parent #" + sound.id])], this.#soundDiv);
+    const neParent = new NextEditor(sound, parentInfo, {goto:true, minitems:1, maxitems:1, edit:true}, "id");
+
+    neParent.onChanged(()=>{
+      setTimeout(()=>{Menu.execute("sounds")}, 50);
+    })
 
     _CN("div", {style:"margin-top:20px;"}, ["Probability (0-100):"], this.#soundDiv);
     input = _CN("input", {type:"number", value:sound.probability, placeholder:'100', name:"probability"}, [], this.#soundDiv);
@@ -154,7 +159,7 @@ class SoundsTabClass extends TabClass
 
     TabMenu.addIcon("editadd", "Add sound", ()=>{
       XML.insertSound(this.#nextId);
-      this.loadSounds();
+      Menu.execute("sounds");
     });
 
     this.loadSounds();
@@ -162,6 +167,8 @@ class SoundsTabClass extends TabClass
   
   hide()
   {
+    this.#deleteAdded = false;
+
     try{this.#canvas?.forEach(c=>{c.animate(false);});}catch(e){};
 
     super.hide();

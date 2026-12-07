@@ -22,8 +22,6 @@ class ChildsTabClass extends TabClass
     this.#buttons = [];
     this.#currentChild = null;
 
-    this.#deleteAdded = false;
-
     _CN("h1", {}, ["Childs"], this.div);
     _CN("hr", {style:"width:80%;margin:10px auto;"}, [], this.div);
     
@@ -80,10 +78,14 @@ class ChildsTabClass extends TabClass
 
     this.#childDiv.innerHTML = "";
 
-    _CN("h2", {}, [`Parent #${child.id}`, _CN("br")], this.#childDiv);
-
-    const parentInfo = _CN("div", {class:"infobox aniinfobox", id:child.id, style:`width:100%;position:relative;`}, [_CN("h3", {}, ["Next #" + child.id])], this.#childDiv);
+    const parentInfo = _CN("div", {class:"infobox aniinfobox", id:child.id, style:`width:100%;position:relative;`}, [_CN("h3", {}, ["Parent #" + child.id])], this.#childDiv);
     const neParent = new NextEditor(child, parentInfo, {goto:true, minitems:1, maxitems:1, edit:true}, "animationid");
+
+    neParent.onChanged(()=>{
+      setTimeout(()=>{
+        Menu.execute("childs");
+      }, 100);
+    })
 
     _CN("div", {style:"margin-top:20px;"}, ["Child X:"], this.#childDiv);
     input = _CN("input", {type:"text", value:child.xOriginal, placeholder:'formula', name:"x", style:"width:100%;"}, [], this.#childDiv);
@@ -145,7 +147,7 @@ class ChildsTabClass extends TabClass
 
     TabMenu.addIcon("editadd", "Add child", ()=>{
       XML.insertChild(this.#nextId);
-      this.loadChilds();
+      Menu.execute("childs");
     });
 
     this.loadChilds();
@@ -153,6 +155,8 @@ class ChildsTabClass extends TabClass
   
   hide()
   {
+    this.#deleteAdded = false;
+
     try{this.#canvas?.forEach(c=>{c.animate(false);});}catch(e){};
 
     super.hide();

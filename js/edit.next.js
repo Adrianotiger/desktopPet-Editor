@@ -42,9 +42,9 @@ class NextEditor
     this.#options.edit       = (options?.edit ?? true);
     
 
-    if(this.#options.maxitems <= this.#baseNode?.next?.length)
+    if(this.#baseNode?.next == null || this.#options.maxitems <= this.#baseNode?.next?.length)
       this.#addNext.style.display = "none";
-    if(this.#options.minitems >= this.#baseNode?.next?.length)
+    if(this.#baseNode?.next == null || this.#options.minitems >= this.#baseNode?.next?.length)
       this.#trash.style.display = "none";
 
     if(this.#options.maxitems == this.#options.minitems)
@@ -88,7 +88,7 @@ class NextEditor
       xml.setAttribute("probability", "100");
       xml.setAttribute("only", "none");
       if(this.#options.attributes.includes("trigger")) xml.setAttribute("trigger", "1");
-      if(this.#options.attributes.includes("direction")) xml.setAttribute("direction", "ANY");
+      if(this.#options.attributes.includes("direction")) xml.setAttribute("direction", "any");
       xml.textContent = "1";
       let newNext = new XMLAnimationsNext(xml, this.#baseNode.path);
       this.next.push(newNext);
@@ -247,7 +247,6 @@ class NextEditor
         div = _CN("div", {class:"aninextitem", draggable:"true", "data-index":j}, [c.getCanvas()], this.#div);
       }
       
-      
       const editAni = _CN("a", {}, ["✏️(Edit) "]);
       editAni.addEventListener("click", (e)=>{
         e.stopPropagation();
@@ -324,7 +323,7 @@ class NextEditor
 
       prob?.addEventListener("change", ()=>{n.probability = prob.value;});
       limit?.addEventListener("change", ()=>{n.only = limit.value;});
-      direction?.addEventListener("change", ()=>{n.only = direction.value;});
+      direction?.addEventListener("change", ()=>{n.direction = direction.value;});
 
       _CN("span", {class:"spanSmall"}, [
         this.#options.edit && this.#options.attributes.length > 0 ? editAni : " ", openAni ?? " "
